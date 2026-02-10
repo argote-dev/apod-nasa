@@ -1,5 +1,5 @@
-import 'package:apod_app/network/definitions/network_definitions.dart' show Path;
-import 'package:apod_app/network/models/http/http_method.dart';
+import 'package:apod_app/network/definition/network_definitions.dart' show Path;
+import 'package:apod_app/network/model/http/http_method.dart';
 
 class NetworkRoute {
   final Path path;

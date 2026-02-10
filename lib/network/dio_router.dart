@@ -1,7 +1,7 @@
 
 import 'package:apod_app/common/common.dart' show Environment;
-import 'package:apod_app/network/definitions/network_definitions.dart';
-import 'package:apod_app/network/models/network_models.dart';
+import 'package:apod_app/network/definition/network_definitions.dart';
+import 'package:apod_app/network/model/network_models.dart';
 import 'package:dio/dio.dart';
 
 class DioRouter implements NetworkRouter {
