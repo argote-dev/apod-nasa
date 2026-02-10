@@ -1,4 +1,4 @@
-import 'package:apod_app/ui/ui.dart' show appRouter;
+import 'package:apod_app/ui/ui.dart' show AppTheme, appRouter;
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +15,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       routerConfig: appRouter,
+      theme: AppTheme().getTheme(),
       debugShowCheckedModeBanner: false,
     );
   }
