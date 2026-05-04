@@ -1,0 +1,5 @@
+{
+  "appName": "NASA APOD",
+  "errorPrefix": "Error: {error}",
+  "retry": "Reintentar"
+}

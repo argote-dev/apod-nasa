@@ -1,0 +1,19 @@
+{
+  "appName": "NASA APOD",
+  "@appName": {
+    "description": "The name of the application"
+  },
+  "errorPrefix": "Error: {error}",
+  "@errorPrefix": {
+    "description": "Message shown when an error occurs",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Label for the retry button"
+  }
+}

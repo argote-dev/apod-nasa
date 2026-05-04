@@ -1,3 +1,4 @@
+import 'package:apod_app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class HomeErrorView extends StatelessWidget {
@@ -12,6 +13,8 @@ class HomeErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24.0),
@@ -21,7 +24,7 @@ class HomeErrorView extends StatelessWidget {
             const Icon(Icons.error_outline, size: 64, color: Colors.red),
             const SizedBox(height: 16),
             Text(
-              'Error: $error',
+              l10n.errorPrefix(error),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
@@ -29,7 +32,7 @@ class HomeErrorView extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
+              label: Text(l10n.retry),
             ),
           ],
         ),
