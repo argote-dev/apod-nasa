@@ -8,7 +8,8 @@ final class ApodMapper {
       copyright: response.copyright ?? '',
       date: response.date ?? '',
       explanation: response.explanation ?? '',
-      imageUrl: response.hdurl ?? '',
+      // Use hdurl if available, otherwise fallback to url
+      imageUrl: response.hdurl ?? response.url ?? '',
       mediaType: response.mediaType ?? '',
       title: response.title ?? '',
       thumbailUrl: response.url ?? '',
