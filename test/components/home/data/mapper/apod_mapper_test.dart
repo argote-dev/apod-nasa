@@ -18,7 +18,7 @@ void main() {
       final result = ApodMapper.toDomain(response);
 
       expect(result.copyright, 'NASA');
-      expect(result.date, '2023-10-27');
+      expect(result.date, '27 Octubre del 2023');
       expect(result.explanation, 'Cool space photo');
       expect(result.imageUrl, 'https://example.com/hd.jpg');
       expect(result.mediaType, 'image');
