@@ -27,6 +27,15 @@ class AppTheme {
       colorScheme: colorScheme,
       brightness: brightness,
       scaffoldBackgroundColor: colorScheme.surface,
+      visualDensity: VisualDensity.adaptivePlatformDensity,
+
+      // Scrollbar Theme for Web/Desktop
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.all(colorScheme.primary.withAlpha(128)),
+        radius: const Radius.circular(8),
+        thickness: WidgetStateProperty.all(8),
+        interactive: true,
+      ),
 
       // AppBar Theme
       appBarTheme: AppBarTheme(
@@ -34,7 +43,8 @@ class AppTheme {
         foregroundColor: colorScheme.onSurface,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: const TextStyle(
+        titleTextStyle: TextStyle(
+          color: colorScheme.onSurface,
           fontSize: 20,
           fontWeight: FontWeight.bold,
           letterSpacing: 1.2,

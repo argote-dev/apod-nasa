@@ -10,11 +10,10 @@ final class ApodMapper {
       copyright: response.copyright ?? '',
       date: _formatDate(response.date),
       explanation: response.explanation ?? '',
-      // Use hdurl if available, otherwise fallback to url
-      imageUrl: response.hdurl ?? response.url ?? '',
+      url: response.url ?? '',
+      hdUrl: response.hdurl,
       mediaType: response.mediaType ?? '',
       title: response.title ?? '',
-      thumbailUrl: response.url ?? '',
     );
   }
 

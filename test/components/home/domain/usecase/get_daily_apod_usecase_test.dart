@@ -12,12 +12,11 @@ void main() {
 
   final tApod = Apod(
     title: 'Test Title',
-    imageUrl: 'https://example.com/image.jpg',
+    url: 'https://example.com/image.jpg',
     copyright: '',
     date: '',
     explanation: '',
     mediaType: '',
-    thumbailUrl: 'https://example.com/image.jpg',
   );
 
   setUp(() {

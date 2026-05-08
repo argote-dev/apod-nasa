@@ -58,12 +58,11 @@ void main() {
     testWidgets('renders ApodContentView when state is HomeSuccess', (tester) async {
       final tApod = Apod(
         title: 'Test Title',
-        imageUrl: 'https://example.com/image.jpg',
+        url: 'https://example.com/image.jpg',
         copyright: '',
         date: '',
         explanation: 'Test Explanation',
         mediaType: 'image',
-        thumbailUrl: 'https://example.com/image.jpg',
       );
       when(mockHomeBloc.state).thenReturn(HomeSuccess(tApod));
 

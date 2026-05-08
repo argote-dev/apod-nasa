@@ -28,29 +28,38 @@ class _LargeLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          flex: 1,
-          child: ApodMedia(
-            imageUrl: apod.imageUrl,
-            mediaType: apod.mediaType,
-          ),
-        ),
-        Expanded(
-          flex: 1,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24.0),
-            child: ApodDetails(
-              title: apod.title,
-              date: apod.date,
-              copyright: apod.copyright,
-              explanation: apod.explanation,
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1400),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              flex: 3,
+              child: ApodMedia(
+                url: apod.url,
+                hdUrl: apod.hdUrl,
+                mediaType: apod.mediaType,
+              ),
             ),
-          ),
+            Expanded(
+              flex: 2,
+              child: Scrollbar(
+                thumbVisibility: true,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(32.0),
+                  child: ApodDetails(
+                    title: apod.title,
+                    date: apod.date,
+                    copyright: apod.copyright,
+                    explanation: apod.explanation,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -61,24 +70,28 @@ class _SmallLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ApodMedia(
-            imageUrl: apod.imageUrl,
-            mediaType: apod.mediaType,
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: ApodDetails(
-              title: apod.title,
-              date: apod.date,
-              copyright: apod.copyright,
-              explanation: apod.explanation,
+    return Scrollbar(
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ApodMedia(
+              url: apod.url,
+              hdUrl: apod.hdUrl,
+              mediaType: apod.mediaType,
             ),
-          ),
-        ],
+            Padding(
+
+              padding: const EdgeInsets.all(20.0),
+              child: ApodDetails(
+                title: apod.title,
+                date: apod.date,
+                copyright: apod.copyright,
+                explanation: apod.explanation,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

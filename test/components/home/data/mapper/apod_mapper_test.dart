@@ -20,13 +20,13 @@ void main() {
       expect(result.copyright, 'NASA');
       expect(result.date, '27 Octubre del 2023');
       expect(result.explanation, 'Cool space photo');
-      expect(result.imageUrl, 'https://example.com/hd.jpg');
+      expect(result.hdUrl, 'https://example.com/hd.jpg');
       expect(result.mediaType, 'image');
       expect(result.title, 'Starry Night');
-      expect(result.thumbailUrl, 'https://example.com/sd.jpg');
+      expect(result.url, 'https://example.com/sd.jpg');
     });
 
-    test('should fallback to url when hdurl is null', () {
+    test('should map url when hdurl is null', () {
       final response = ApodResponse(
         url: 'https://example.com/sd.jpg',
         hdurl: null,
@@ -34,7 +34,8 @@ void main() {
 
       final result = ApodMapper.toDomain(response);
 
-      expect(result.imageUrl, 'https://example.com/sd.jpg');
+      expect(result.url, 'https://example.com/sd.jpg');
+      expect(result.hdUrl, isNull);
     });
 
     test('should return empty strings for null fields', () {
@@ -45,10 +46,10 @@ void main() {
       expect(result.copyright, '');
       expect(result.date, '');
       expect(result.explanation, '');
-      expect(result.imageUrl, '');
+      expect(result.hdUrl, isNull);
       expect(result.mediaType, '');
       expect(result.title, '');
-      expect(result.thumbailUrl, '');
+      expect(result.url, '');
     });
   });
 }

@@ -11,11 +11,16 @@ final homeRoutes = [
       GoRoute(
         path: 'image',
         pageBuilder: (context, state) {
-          final imageUrl = state.uri.queryParameters['url'] ?? '';
+          final url = state.uri.queryParameters['url'] ?? '';
+          final hdUrl = state.uri.queryParameters['hdUrl'] ?? url;
           return CustomTransitionPage(
             key: state.pageKey,
-            child: FullScreenImageView(imageUrl: imageUrl),
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            child: FullScreenImageView(
+              imageUrl: url,
+              hdImageUrl: hdUrl,
+            ),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
               return FadeTransition(
                 opacity: animation,
                 child: child,

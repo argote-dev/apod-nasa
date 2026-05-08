@@ -27,12 +27,11 @@ void main() {
   group('HomeRepositoryImpl', () {
     final tApod = Apod(
       title: 'Test Title',
-      imageUrl: 'https://example.com/image.jpg',
+      url: 'https://example.com/image.jpg',
       copyright: '',
       date: '',
       explanation: '',
       mediaType: '',
-      thumbailUrl: 'https://example.com/image.jpg',
     );
 
     test('should return Apod when data source returns success', () async {

@@ -1,14 +1,17 @@
 import 'package:apod_app/components/home/presentation/widgets/home_shimmer_view.dart';
+import 'package:apod_app/ui/widgets/universal_image/universal_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class ApodMedia extends StatelessWidget {
-  final String imageUrl;
+  final String url;
+  final String? hdUrl;
   final String mediaType;
 
   const ApodMedia({
     super.key,
-    required this.imageUrl,
+    required this.url,
+    this.hdUrl,
     required this.mediaType,
   });
 
@@ -29,7 +32,7 @@ class ApodMedia extends StatelessWidget {
       );
     }
 
-    if (imageUrl.isEmpty) {
+    if (url.isEmpty) {
       return const AspectRatio(
         aspectRatio: 16 / 9,
         child: Center(
@@ -38,21 +41,19 @@ class ApodMedia extends StatelessWidget {
       );
     }
 
+    final fullScreenUrl = hdUrl ?? url;
+
     return AspectRatio(
       aspectRatio: 16 / 9,
       child: GestureDetector(
-        onTap: () => context.push('/image?url=$imageUrl'),
+        onTap: () => context.push('/image?url=$url&hdUrl=$fullScreenUrl'),
         child: Hero(
-          tag: imageUrl,
-          child: Image.network(
-            imageUrl,
+          tag: url,
+          child: UniversalImage(
+            imageUrl: url,
             fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) =>
-                const Center(child: Icon(Icons.error, size: 64)),
-            loadingBuilder: (context, child, loadingProgress) {
-              if (loadingProgress == null) return child;
-              return const ShimmerBox(height: double.infinity);
-            },
+            errorWidget: const Center(child: Icon(Icons.error, size: 64)),
+            placeholder: const ShimmerBox(height: double.infinity),
           ),
         ),
       ),
